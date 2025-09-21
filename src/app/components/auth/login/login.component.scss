@@ -1,0 +1,190 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  direction: ltr;
+  padding: 20px;
+}
+
+.login-card {
+  border-radius: 28px;
+  padding: 40px 50px;
+  max-width: 470px;
+  width: 100%;
+  text-align: center;
+  direction: rtl;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 500px;
+}
+
+.illustration {
+  border-radius: 28px;
+  margin-left: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.illustration img {
+  max-width: 400px;
+  height: auto;
+}
+h2 {
+  font-size: 40px;
+  font-weight: bold;
+  color: #000000;
+  margin-bottom: 6px;
+}
+
+.login-card p {
+  color: #292929;
+  margin-bottom: 24px;
+  font-size: 16px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-size: 16px;
+  color: #1A1A1A;
+  margin-bottom: 6px;
+  text-align: right;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid #ddd;
+  border-radius: 14px;
+  font-size: 15px;
+  color: #333;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+input::placeholder {
+  color: #999;
+}
+
+input:focus {
+  border-color: #a0a0a0;
+  outline: none;
+}
+
+.form-row-remember {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: -8px;
+  margin-bottom: 6px;
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #444;
+}
+
+.checkbox-field input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #47251B;
+}
+
+.forgot-link {
+  font-size: 14px;
+  color: #47251B;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+button {
+  background-color: #47251B;
+  color: #fff;
+  padding: 16px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+}
+button:disabled {
+  background-color: #693c30;
+
+}
+.signup-link {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 15px;
+  color: #777;
+}
+
+.signup-link a {
+  color: #5d4239;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.signup-link a:hover {
+  text-decoration: underline;
+}
+
+.error {
+  color: #d87f7f;
+  font-size: 13px;
+  margin-top: 6px;
+  text-align: right;
+}
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column; 
+    height: auto; 
+    padding: 20px 10px;
+  }
+
+  .illustration {
+    order: -1; 
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 20px auto;
+    border-radius: 28px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .illustration img {
+    width: 100%; 
+    height: auto;
+    border-radius: 28px;
+  }
+
+  .login-card {
+    max-width: 100%;
+    width: 100%;
+    min-height: auto;
+    padding: 30px 20px;
+    text-align: center;
+  }
+}

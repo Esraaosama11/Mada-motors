@@ -1,0 +1,82 @@
+<div class="container-fluid">
+    <section class="insurance-types-section">
+        <!-- العنوان الرئيسي -->
+        <div class="section-header text-end mb-4">
+            <h2 class="main-title mb-2">
+                <span class="text-muted">شكاوى</span> /
+                <span class="text-brown fw-bold">تقديم شكوى</span>
+            </h2>
+            <p class="request-subtitle">طلب تقديم شكوى</p>
+        </div>
+
+        <!-- الفورم -->
+        <div class="p-4 d-flex justify-content-center">
+            <form style="max-width: 800px; width: 100%;">
+                <!-- الصف الأول -->
+                <div class="row mb-3">
+                    <div class="col-md-6 text-end">
+                        <label class="form-label fw-bold">
+                            نوع الخدمة المطلوبة <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" class="form-control custom-input text-end" placeholder="نوع الخدمة المطلوبة"
+                            [(ngModel)]="formData.serviceRequiredType" name="serviceRequiredType" />
+                    </div>
+
+                    <div class="col-md-6 text-end">
+                        <label class="form-label fw-bold">
+                            الفرع <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" class="form-control custom-input text-end" placeholder="الفرع"
+                            [(ngModel)]="formData.branch" name="branch" />
+                    </div>
+                </div>
+
+                <!-- الصف الثاني -->
+                <div class="row mb-3">
+                    <div class="col-md-6 text-end">
+                        <label class="form-label fw-bold">
+                            موعد دخول الشركة <span class="text-danger">*</span>
+                        </label>
+                        <input type="date" class="form-control custom-input text-end"
+                            [(ngModel)]="formData.companyEntryTime" name="companyEntryTime" />
+                    </div>
+
+                    <div class="col-md-6 text-end">
+                        <label class="form-label fw-bold">
+                            رقم الوثيقة <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" class="form-control custom-input text-end" placeholder="رقم الوثيقة"
+                            [(ngModel)]="formData.noPolicy" name="noPolicy" />
+                    </div>
+                </div>
+
+                <!-- الصف الثالث -->
+                <div class="row mb-3">
+                    <div class="col-md-6 text-end">
+                        <label class="form-label fw-bold">
+                            تفاصيل الشكوى <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" class="form-control custom-input text-end" placeholder="تفاصيل الشكوى"
+                            [(ngModel)]="formData.complaintDetails" name="complaintDetails" />
+                    </div>
+
+                    <div class="col-md-6 text-end">
+                        <label class="form-label fw-bold">
+                            موعد تقديم الشكوى <span class="text-danger">*</span>
+                        </label>
+                        <input type="date" class="form-control custom-input text-end"
+                            [(ngModel)]="formData.serviceDeliveryDate" name="serviceDeliveryDate" />
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-start gap-3">
+                    <button class="btn-request" [disabled]="!isFormValid || isLoading" (click)="submitComplaint()">
+                        <span [class.d-none]="isLoading">تقديم شكوى</span>
+                        <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status"
+                            aria-hidden="true"></span>
+                    </button> <button type="button" class="btn btn-cancel px-4">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</div>

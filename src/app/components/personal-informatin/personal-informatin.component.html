@@ -1,0 +1,160 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-10 p-0">
+
+      <section class="insurance-types-section">
+        <div class="section-header text-end mb-4">
+          <h2 class="main-title mb-2">
+            <span class="text-muted">التأمينات</span> /
+            <span class="text-brown fw-bold">تأمين سيارات</span>
+          </h2>
+          <p class="request-subtitle">طلب تأمين سيارات</p>
+        </div>
+        <div class="documents bg-white p-3 rounded shadow-sm">
+          <div class="row">
+            <div class="col-md-8" style="margin-left: 10%">
+              <h5 class="mb-4 fw-bold fs-5">مستندات أخرى</h5>
+              <div class="row text-end g-3 documents">
+                <!-- فاتورة الشراء -->
+                <div class="col-6 col-md-6">
+                  <label class="form-label">فاتورة الشراء <span class="text-danger">*</span></label>
+                  <div class="upload-box position-relative mx-auto">
+                    <div class="upload-icon-circle d-flex justify-content-center align-items-center mb-2"
+                      *ngIf="!purchaseInvoiceImagePreview">
+                      <i class="fas fa-cloud-upload-alt fa-2x text-muted"></i>
+                    </div>
+
+                    <input type="file" class="file-input position-absolute top-0 start-0 w-100 h-100"
+                      (change)="onFileSelected($event, 'purchaseInvoiceImage')" aria-label="فاتورة الشراء" />
+
+                    <span *ngIf="SelectedpurchaseInvoiceImagePreview" class="file-name">
+                      {{ SelectedpurchaseInvoiceImagePreview.name }}
+                    </span>
+
+                    <button *ngIf="purchaseInvoiceImagePreview" (click)="removeImage('purchaseInvoiceImage')"
+                      class="btn-close position-absolute top-0 end-0 m-1 bg-white" aria-label="حذف الصورة"
+                      style="z-index: 10; width: 15px; height: 15px; opacity: 0.8;">
+                    </button>
+
+                    <img *ngIf="purchaseInvoiceImagePreview" [src]="purchaseInvoiceImagePreview" alt="فاتورة الشراء"
+                      class="img-preview rounded" style="width: 160px; height: 160px; margin-top: 10px;" />
+                  </div>
+                  <p class="upload-text text-center text-muted mt-1 fs-6">فاتورة الشراء</p>
+                </div>
+                <div class="col-6 col-md-6">
+                  <label class="form-label">رخصة القيادة <span class="text-danger">*</span></label>
+                  <div class="upload-box position-relative mx-auto">
+                    <div class="upload-icon-circle d-flex justify-content-center align-items-center mb-2"
+                      *ngIf="!drivingLicenseImagePreview">
+                      <i class="fas fa-cloud-upload-alt fa-2x text-muted"></i>
+                    </div>
+
+                    <input type="file" class="file-input position-absolute top-0 start-0 w-100 h-100"
+                      (change)="onFileSelected($event, 'drivingLicenseImage')" aria-label="رخصة القيادة" />
+
+                    <span *ngIf="SelecteddrivingLicenseImagePreview" class="file-name">
+                      {{ SelecteddrivingLicenseImagePreview.name }}
+                    </span>
+
+                    <button *ngIf="drivingLicenseImagePreview" (click)="removeImage('drivingLicenseImage')"
+                      class="btn-close position-absolute top-0 end-0 m-1 bg-white" aria-label="حذف الصورة"
+                      style="z-index: 10; width: 15px; height: 15px; opacity: 0.8;">
+                    </button>
+
+                    <img *ngIf="drivingLicenseImagePreview" [src]="drivingLicenseImagePreview" alt="رخصة القيادة"
+                      class="img-preview rounded" style="width: 160px; height: 160px; margin-top: 10px;" />
+                  </div>
+                  <p class="upload-text text-center text-muted mt-1 fs-6">رخصة القيادة</p>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label">البطاقة الشخصية <span class="text-danger">*</span></label>
+                </div>
+
+                <div class="col-6 col-md-3">
+
+                  <div class="upload-box position-relative mx-auto">
+                    <div class="upload-icon-circle d-flex justify-content-center align-items-center mb-2"
+                      *ngIf="!frontImageNationalIdPreview">
+                      <i class="fas fa-cloud-upload-alt fa-2x text-muted"></i>
+                    </div>
+
+                    <input type="file" class="file-input position-absolute top-0 start-0 w-100 h-100"
+                      (change)="onFileSelected($event, 'frontImageNationalId')" aria-label="الوجه الأمامي للبطاقة" />
+
+                    <span *ngIf="SelectedfrontImageNationalIdPreview" class="file-name">
+                      {{ SelectedfrontImageNationalIdPreview.name }}
+                    </span>
+
+                    <button *ngIf="frontImageNationalIdPreview" (click)="removeImage('frontImageNationalId')"
+                      class="btn-close position-absolute top-0 end-0 m-1 bg-white" aria-label="حذف الصورة"
+                      style="z-index: 10; width: 15px; height: 15px; opacity: 0.8;">
+                    </button>
+
+                    <img *ngIf="frontImageNationalIdPreview" [src]="frontImageNationalIdPreview"
+                      alt="الوجه الأمامي للبطاقة" class="img-preview rounded"
+                      style="width: 160px; height: 160px; margin-top: 10px;" />
+                  </div>
+                  <p class="upload-text text-center text-muted mt-1 fs-6">الوجه الأمامي للبطاقة</p>
+                </div>
+                <!-- الوجه الخلفي للبطاقة -->
+                <div class="col-6 col-md-3">
+                  <div class="upload-box position-relative mx-auto">
+                    <div class="upload-icon-circle d-flex justify-content-center align-items-center mb-2"
+                      *ngIf="!backImageNationalIdPreview">
+                      <i class="fas fa-cloud-upload-alt fa-2x text-muted"></i>
+                    </div>
+                    <input type="file" class="file-input position-absolute top-0 start-0 w-100 h-100"
+                      (change)="onFileSelected($event, 'backImageNationalId')" aria-label="الوجه الخلفي للبطاقة" />
+                    <span *ngIf="SelectedbackImageNationalIdPreview" class="file-name">
+                      {{ SelectedbackImageNationalIdPreview.name }}
+                    </span>
+                    <button *ngIf="backImageNationalIdPreview" (click)="removeImage('backImageNationalId')"
+                      class="btn-close position-absolute top-0 end-0 m-1 bg-white" aria-label="حذف الصورة"
+                      style="z-index: 10; width: 15px; height: 15px; opacity: 0.8;">
+                    </button>
+                    <img *ngIf="backImageNationalIdPreview" [src]="backImageNationalIdPreview"
+                      alt="الوجه الخلفي للبطاقة" class="img-preview rounded"
+                      style="width: 160px; height: 160px; margin-top: 10px;" />
+                  </div>
+                  <p class="upload-text text-center text-muted mt-1 fs-6">الوجه الخلفي للبطاقة</p>
+                </div>
+              </div>
+              <div class="buttons-container mt-3">
+                <button class="btn-request btn btn-primary d-flex align-items-center justify-content-center gap-2"
+                  [disabled]="isSaving" (click)="submitForm()">
+                  <span *ngIf="!isSaving">حفظ</span>
+                  <span *ngIf="isSaving" class="spinner-border spinner-border-sm" role="status"
+                    aria-hidden="true"></span>
+                </button>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div *ngIf="showModal" class="custom-modal-backdrop">
+        <div class="custom-modal">
+          <button type="button" class="btn-close position-absolute top-0 end-0 m-2" (click)="closeModal()"
+            aria-label="إغلاق"></button>
+          <div class="modal-body text-center">
+            <i class="fa fa-check-circle fa-3x text-success mb-3"></i>
+            <h5 class="fw-bold mb-2">تم حفظ بياناتك بنجاح</h5>
+            <p class="mb-3 fs-6 text-muted">ولاستكمال الإجراءات يرجى تحميل التطبيق أو التواصل معنا</p>
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+              <button type="button" class="btn btn-sm btn-outline-brown">
+                تواصل معنا
+              </button>
+              <button class="btn btn-sm btn-white-brown" (click)="closeModalAndNavigate()">
+                تحميل التطبيق
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>

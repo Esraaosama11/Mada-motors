@@ -1,0 +1,128 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-10 p-0">
+
+            <section class="insurance-types-section p-4">
+                <div class="section-header text-end mb-4">
+                    <h2 class="main-title mb-2">
+                        <span class="text-brown fw-bold">الإعدادات</span>
+                    </h2>
+                </div>
+                <div class="row g-4 text-end">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="card text-center p-4 shadow-sm border-0 h-100">
+                            <div class="icon-circle mx-auto mb-3">
+                                <i class="fa fa-globe fa-2x text-brown"></i>
+                            </div>
+                            <h6 class="card-title-custom">اللغة</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="card text-center p-4 shadow-sm border-0 h-100">
+                            <div class="icon-circle mx-auto mb-3">
+                                <i class="fa fa-info-circle fa-2x text-brown"></i>
+                            </div>
+                            <h6 class="card-title-custom">من نحن</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="card text-center p-4 shadow-sm border-0 h-100" data-bs-toggle="modal"
+                            data-bs-target="#accountModal" style="cursor: pointer;">
+                            <div class="icon-circle mx-auto mb-3">
+                                <i class="fa fa-user fa-2x text-brown"></i>
+                            </div>
+                            <h6 class="card-title-custom">حسابى</h6>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6 ">
+                        <div class="card text-center p-4 shadow-sm border-0 h-100" data-bs-toggle="modal"
+                            data-bs-target="#contactModal" style="cursor: pointer;">
+                            <div class="icon-circle mx-auto">
+                                <i class="fa fa-phone fa-2x text-brown"></i>
+                            </div>
+                            <h6 class="card-title-custom">تواصل معنا</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="card text-center p-4 shadow-sm border-0 h-100">
+                            <div class="icon-circle mx-auto mb-3">
+                                <i class="fa fa-shield fa-2x text-brown"></i>
+                            </div>
+                            <h6 class="card-title-custom">السياسة والخصوصية</h6>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true"
+    data-bs-backdrop="false" data-bs-keyboard="true">
+
+    <div class="modal-dialog">
+        <div class="modal-content text-end">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="contactModalLabel">تواصل معنا</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+            </div>
+
+            <div class="modal-body">
+                <form [formGroup]="contactForm" (ngSubmit)="submitForm()">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">الاسم</label>
+                        <input type="text" class="form-control" id="name" formControlName="name" placeholder="الاسم">
+                    </div>
+                    <div class="mb-3">
+                        <label for="subject" class="form-label">عنوان الموضوع</label>
+                        <input type="text" class="form-control" id="subject" formControlName="subject"
+                            placeholder="عنوان الموضوع">
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">محتوى الموضوع</label>
+                        <textarea class="form-control" id="message" rows="4" formControlName="message"
+                            placeholder="محتوى الموضوع"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-brown w-100">إرسال</button>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="accountModal" tabindex="-1" aria-labelledby="accountModalLabel" aria-hidden="true"
+     data-bs-backdrop="false" data-bs-keyboard="true">
+    <div class="modal-dialog">
+        <div class="modal-content text-end">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="accountModalLabel">حسابى</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+            </div>
+
+            <div class="modal-body">
+                <form [formGroup]="accountForm" (ngSubmit)="updateProfile()">
+                    <div class="mb-3">
+                        <label for="accName" class="form-label">الاسم</label>
+                        <input type="text" class="form-control" id="accName" formControlName="name" placeholder="الاسم">
+                    </div>
+                    <div class="mb-3">
+                        <label for="accEmail" class="form-label">البريد الإلكتروني</label>
+                        <input type="email" class="form-control" id="accEmail" formControlName="email"
+                            placeholder="البريد الإلكتروني">
+                    </div>
+                    <div class="mb-3">
+                        <label for="accPhone" class="form-label">رقم الهاتف</label>
+                     <input type="text" class="form-control" id="accPhone" formControlName="phoneNumber" placeholder="رقم الهاتف">
+
+                    </div>
+                    <button [disabled]="accountForm.status =='INVALID'" type="submit" class="btn btn-brown w-100">تحديث البيانات</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

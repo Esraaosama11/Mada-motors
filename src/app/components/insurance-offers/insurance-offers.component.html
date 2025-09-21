@@ -1,0 +1,37 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-10 p-0">
+      <section class="insurance-types-section">
+        <div class="section-header text-end mb-4">
+          <h2 class="main-title mb-2">
+            <span class="text-muted">التأمينات</span> /
+            <span class="text-muted">طلب تأمين سيارات</span> /
+            <span class="text-brown fw-bold">عروض التأمين</span>
+          </h2>
+          <p class="request-subtitle">عروض التأمين</p>
+        </div>
+        <div class="row justify-content-end pe-4">
+          <div class="col-md-4 mb-4" *ngFor="let offer of offers">
+            <div class="offer-card p-4 shadow-sm border">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="offer-title mb-0">{{ offer.name }}</h5>
+                <span class="offer-price">{{ offer.price | number }} جم/سنة</span>
+              </div>
+              <ul class="list-unstyled text-end text-muted">
+                <li *ngFor="let feature of offer.features">
+                  <i class="fa fa-check-circle"></i> {{ feature }}
+                </li>
+              </ul>
+              <div class="d-flex justify-content-between mt-4">
+                <button class="btn btn-outline-brown">التفاصيل</button>
+                <button class="btn btn-brown text-white" (click)="RoutetoNextPage(offer)">
+                  اختر العرض
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,78 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-10 p-0">
+      <section class="insurance-types-section">
+        <div class="section-header text-end mb-4">
+          <h2 class="main-title mb-2">
+            <span class="text-muted">التأمينات</span> /
+            <span class="text-brown fw-bold">تأمين سيارات</span>
+          </h2>
+          <p class="request-subtitle">طلب تأمين سيارات</p>
+        </div>
+        <div class="row">
+          <div class="col-md-8">
+            <div class="car-info bg-white rounded shadow-sm mb-4">
+              <h5 class="mb-4 section-title">بيانات السيارة</h5>
+              <form [formGroup]="carForm" class="row g-4 text-end justify-content-center">
+                <div class="col-md-6">
+                  <label for="make" class="form-label">الماركة <span class="text-danger">*</span></label>
+                  <select formControlName="brand" class="form-select">
+                    <option value="">اختر الماركة</option>
+                    <option *ngFor="let brand of carBrands" [value]="brand.id">
+                      {{ brand.brandName }}
+                    </option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="model" class="form-label">الموديل <span class="text-danger">*</span></label>
+                  <select formControlName="model" class="form-select">
+                    <option value="">اختر الموديل</option>
+                    <option *ngFor="let model of carModels" [value]="model.id">{{ model.modelName }}</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="category" class="form-label">الفئة <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" placeholder="الفئة" formControlName="category">
+                </div>
+                <div class="col-md-6">
+                  <label for="year" class="form-label">سنة الصنع <span class="text-danger">*</span></label>
+                  <select class="form-select" formControlName="year">
+                    <option value="" disabled selected>اختر سنة الصنع</option>
+                    <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="engine" class="form-label">نوع المحرك <span class="text-danger">*</span></label>
+                  <select class="form-select" formControlName="engine">
+                    <option value="" disabled selected>اختر نوع المحرك</option>
+                    <option *ngFor="let engine of engines" [value]="engine">{{ engine }}</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="price" class="form-label">سعر السيارة <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" placeholder="سعر السيارة" formControlName="price">
+                </div>
+              </form>
+            </div>
+            <div class="documents bg-white p-3 rounded shadow-sm">
+              <div class="buttons-container">
+                <button class="btn-request" [disabled]="carForm.invalid || isLoading" (click)="navigateToDocuments()">
+                  <span [class.d-none]="isLoading">طلب تأمين</span>
+                  <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status"
+                    aria-hidden="true"></span>
+                </button>
+
+                <button class="btn-cancel">إلغاء</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 d-flex align-items-center justify-content-end mb-3 pe-4">
+            <img src="assets/imgs/gif.gif" alt="مستندات" class="img-fluid rounded" style="max-height: 200px;">
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

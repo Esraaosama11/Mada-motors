@@ -1,0 +1,147 @@
+<nav class="navbar">
+  <div class="container">
+    <div class="logo">
+      <img src="assets/imgs/logo2.jpg" alt="Logo" />
+    </div>
+    <!-- In Desktop -->
+    <div class="socNav d-flex align-items-center justify-content-between DesktopToggle">
+      <div class="Toggle-icone mt-1" style="margin-left: 12rem;">
+        <div *ngIf="this._AuthService.isLoggedIn()" (click)="handleSideBar()" style="cursor: pointer;" id="menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- In Mobile -->
+    <div class="sec-center socNav" style="display: none;" id="MobileToggle">
+      <input class="dropdown" type="checkbox" id="dropdown" name="dropdown" #dropdown />
+      <label for="dropdown" style="margin-left: 7rem;" class="mt-1">
+        <div *ngIf="this._AuthService.isLoggedIn()" style="cursor: pointer;" id="menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </label>
+
+      <div class="section-dropdown" #sectionMenue>
+
+        <div *ngIf="this._AuthService.isLoggedIn()" style="border-bottom: none;min-height: 92.4vh;">
+             <div class="accordion-item">
+            <h2 class="accordion-header head px-2">
+              <button routerLink="/" (click)="dropdown.checked = false" class="w-100 collapsed px-2 my-1">
+                الرئيسية
+              </button>
+            </h2>
+          </div>
+          <div>
+            <div class="accordion-item">
+              <h2 class="accordion-header head px-2">
+                <button (click)="closeMenue()" class="w-100 collapsed px-2 my-1">
+                  من نحن
+                </button>
+              </h2>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header head px-2">
+              <button routerLink="/insurancepage" (click)="dropdown.checked = false" class="w-100 collapsed px-2 my-1">
+                أنواع التأمين
+              </button>
+            </h2>
+          </div>
+          <div>
+            <div class="accordion-item">
+              <h2 class="accordion-header head px-2">
+                <button (click)="closeMenue()" class="w-100 collapsed px-2 my-1">
+                  الأسئله الشائعة
+                </button>
+              </h2>
+            </div>
+          </div>
+          <div>
+            <div class="accordion-item">
+              <h2 class="accordion-header head px-2">
+                <button (click)="closeMenue()" class="w-100 collapsed px-2 my-1">
+                  تواصل معنا
+                </button>
+              </h2>
+            </div>
+
+          </div>
+           <div class="accordion-item">
+            <h2 class="accordion-header head px-2">
+              <button routerLink="/documentwallet" (click)="dropdown.checked = false" class="w-100 collapsed px-2 my-1">
+            وثائقى
+              </button>
+            </h2>
+          </div>
+         <div class="accordion-item">
+            <h2 class="accordion-header head px-2">
+              <button routerLink="/complaints" (click)="dropdown.checked = false" class="w-100 collapsed px-2 my-1">
+                شكاوى
+              </button>
+            </h2>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header head px-2">
+              <button routerLink="/compensations" (click)="dropdown.checked = false" class="w-100 collapsed px-2 my-1">
+                تعويضات
+              </button>
+            </h2>
+          </div>
+        <div class="accordion-item">
+            <h2 class="accordion-header head px-2">
+              <button routerLink="/setting" (click)="dropdown.checked = false" class="w-100 collapsed px-2 my-1">
+                إعدادات
+              </button>
+            </h2>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <ul class="nav-links DesktopToggle" [class.open]="menuOpen">
+      <li><a style="cursor: pointer;" (click)="scrollToSection('hero')">الرئيسية</a></li>
+      <li><a style="cursor: pointer;" (click)="scrollToSection('about-section')">من نحن</a></li>
+      <li><a style="cursor: pointer;" (click)="scrollToSection('insurance-types-section')">أنواع التأمين</a></li>
+      <li><a style="cursor: pointer;" (click)="scrollToSection('faq-section')">الأسئلة الشائعة</a></li>
+      <li><a style="cursor: pointer;" (click)="scrollToSection('contact-section')">تواصل معنا</a></li>
+    </ul>
+
+
+    <nav class="navbar navbar-light bg-white px-3">
+      <div class="container-fluid d-flex flex-row-reverse justify-content-between align-items-center">
+        <div *ngIf="_AuthService.isLoggedIn()" class="d-flex align-items-center position-relative">
+          <div class="d-flex align-items-center flex-row-reverse me-3" (click)="showDropdown = !showDropdown"
+            style="cursor: pointer;">
+            <i class="fa fa-caret-down ms-2 text-secondary"></i>
+            <div class="text-end">
+              <strong>أحمد محمد</strong><br>
+              <small class="text-muted">ahmed@gmail.com</small>
+            </div>
+            <img src="assets/imgs/profile.jpg" alt="Logo" class="profile-img rounded-circle border ms-2">
+            <div class="position-relative">
+              <i class="fa fa-bell fa-lg text-secondary"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">3</span>
+            </div>
+          </div>
+
+          <div *ngIf="showDropdown" class="dropdown-menu-custom position-absolute bg-white shadow-sm p-2 rounded">
+            <button class="dropdown-item" (click)="logout()">
+              <i class="fa fa-sign-out-alt"></i> تسجيل الخروج
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </nav>
+
+    <div *ngIf="!_AuthService.isLoggedIn()" class="auth-buttons">
+      <button class="login" routerLink="/login">تسجيل دخول</button>
+      <button class="signup" routerLink="/signup">إنشاء حساب</button>
+    </div>
+  </div>
+</nav>

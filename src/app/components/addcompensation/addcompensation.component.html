@@ -1,0 +1,73 @@
+<div class="container-fluid">
+  <section class="insurance-types-section">
+    <div class="section-header text-end mb-4">
+      <h2 class="main-title mb-2">
+        <span class="text-muted">تعويضات</span> /
+        <span class="text-brown fw-bold">اخطار بحادث</span>
+      </h2>
+      <p class="request-subtitle">اخطار بحادث</p>
+    </div>
+
+    <div class="p-4 d-flex justify-content-center">
+      <form (ngSubmit)="submitClaim()" class="w-100" style="max-width: 800px;">
+        <div class="row">
+          <div class="col-md-6 text-end">
+            <div class="form-group mb-4">
+              <label class="form-label fw-bold">موقع الحادث <span class="text-danger">*</span></label>
+              <input type="text" class="form-control custom-input text-end" placeholder="موقع الحادث"
+                [(ngModel)]="formData.accidentAddress" name="accidentAddress" required />
+            </div>
+          </div>
+
+          <div class="col-md-6 text-end">
+            <div class="form-group mb-4">
+              <label class="form-label fw-bold">تاريخ الحادث <span class="text-danger">*</span></label>
+              <input type="date" class="form-control custom-input text-end" placeholder="تاريخ الحادث"
+                [(ngModel)]="formData.accidentDate" name="accidentDate" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 text-end">
+            <div class="form-group mb-4">
+              <label class="form-label fw-bold">وصف الحادث <span class="text-danger">*</span></label>
+              <textarea class="form-control custom-input text-end" rows="4" placeholder="وصف الحادث"
+                [(ngModel)]="formData.description" name="description" required></textarea>
+            </div>
+          </div>
+
+          <div class="col-md-6 text-end">
+            <div class="form-group mb-4">
+              <label class="form-label fw-bold">صور الحادث <span class="text-danger">*</span></label>
+              <div
+                class="upload-box border rounded d-flex justify-content-center align-items-center flex-column position-relative">
+
+                <img *ngIf="selectedFiles.length > 0" [src]="previewImage" id="previewImage" alt="صورة الحادث" />
+
+                <i class="fa fa-image fa-lg mb-2 text-muted" *ngIf="!selectedFiles.length"></i>
+                <span class="text-muted mb-2" style="font-size: 13px;" *ngIf="!selectedFiles.length">صور الحادث</span>
+
+                <input type="file" accept="image/*" (change)="onFileSelected($event)"
+                  class="form-control-file position-absolute w-100 h-100" style="opacity: 0; cursor: pointer;"
+                  multiple />
+
+                <button type="button" *ngIf="selectedFiles.length > 0" (click)="removeImage()"
+                  class="btn custom-remove-btn remove-btn">×</button>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-start gap-3">
+          <button class="btn-request" [disabled]="!isFormValid || isLoading" (click)="navigateToDocuments()">
+            <span [class.d-none]="isLoading">طلب تعويض</span>
+            <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn btn-cancel px-4" (click)="cancel()">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>

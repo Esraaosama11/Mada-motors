@@ -1,0 +1,54 @@
+<div class="col-md-3 bg-light min-vh-100 p-3 shadow-sm">
+  <ul class="nav flex-column text-end">
+    <li class="nav-item mb-2">
+      <a 
+        class="nav-link d-flex align-items-center justify-content-end gap-2"
+        routerLink="homepage"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        الرئيسية <i class="fa fa-home"></i>
+      </a>
+    </li>
+
+    <li class="nav-item mb-2">
+      <a 
+        class="nav-link d-flex align-items-center justify-content-end gap-2"
+        routerLink="/documentwallet"
+        routerLinkActive="active"
+      >
+        وثائقى <i class="fa fa-file-text"></i>
+      </a>
+    </li>
+
+    <li class="nav-item mb-2">
+      <a 
+        class="nav-link d-flex align-items-center justify-content-end gap-2"
+        routerLink="/complaints"
+        routerLinkActive="active"
+      >
+        شكاوى <i class="fa fa-exclamation-circle"></i>
+      </a>
+    </li>
+
+    <li class="nav-item mb-2">
+      <a 
+        class="nav-link d-flex align-items-center justify-content-end gap-2"
+        routerLink="/compensations"
+        routerLinkActive="active"
+      >
+        تعويضات <i class="fa fa-money"></i>
+      </a>
+    </li>
+
+    <li class="nav-item mb-2">
+      <a 
+        class="nav-link d-flex align-items-center justify-content-end gap-2"
+        routerLink="/setting"
+        routerLinkActive="active"
+      >
+        إعدادات <i class="fa fa-cog"></i>
+      </a>
+    </li>
+  </ul>
+</div>

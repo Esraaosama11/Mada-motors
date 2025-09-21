@@ -1,0 +1,267 @@
+.section-title {
+  font-size: 40px;
+  font-weight: bold;
+  color: #47251B;
+  margin-bottom: 50px;
+  text-align: right;
+}
+
+.insurance-types-section {
+  padding: 40px 20px;
+  text-align: right;
+}
+
+.section-header {
+  margin-bottom: 30px;
+  /* خلي النص يمين بس بدون تغيير ترتيب */
+}
+
+.main-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #47251B;
+  margin-right: 45px;
+  white-space: nowrap;
+}
+
+.sub-title {
+  font-size: 24px;
+  color: #47251B;
+  font-weight: bold;
+  margin-right: 70px;
+  white-space: nowrap;
+}
+
+.btn-brown:hover {
+  background-color: #3e1e0e;
+  border-color: #3e1e0e;
+}
+
+.insurance-card-box {
+  direction: ltr;
+  border: 1px solid #F6F4F3;
+  border-radius: 12px;
+  padding: 16px;
+  width: 90%;
+  max-width: 300px;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  font-size: 13px;
+  margin-right: 65px;
+  margin-bottom: 5px;
+  box-sizing: border-box;
+}
+
+.text-brown {
+  color: #000000;
+}
+
+.status {
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  font-weight: bold;
+  color: #52D246;
+}
+
+.icon-box-bordered {
+  border: 6px solid #47251B2B;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-divider {
+  border: none;
+  border-top: 1px solid #81543d;
+}
+
+.custom-title {
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 140px;
+  display: inline-block;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap; /* خليهم في نفس السطر */
+  gap: 10px;
+}
+
+.btn-brown {
+  background-color: #47251B;
+  border: 1px solid #7F56D9;
+  padding: 6px 18px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: white;
+  cursor: pointer;
+}
+
+.btn-outline-brown {
+  border: 1px solid #3a1e1a;
+  color: #414651;
+  padding: 6px 18px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.btn-outline-brown:hover {
+  background-color: #47251B;
+  color: white;
+}
+
+#loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  min-height: 180px;
+  margin-top: 30px;
+}
+
+.custom-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #eee;
+  border-top: 4px solid #47251B;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-text {
+  margin-top: 15px;
+  font-size: 16px;
+  color: #47251B;
+  font-weight: bold;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ======= Responsive ======= */
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 26px;
+    margin-bottom: 25px;
+    text-align: center;
+    margin-right: 0 !important;
+    padding: 0 10px;
+  }
+
+  .main-title,
+  .sub-title {
+    font-size: 18px;
+    margin-right: 0 !important;
+    text-align: center;
+    padding: 0 10px;
+  }
+
+  .insurance-types-section {
+    padding: 15px 10px;
+    text-align: center;
+  }
+
+  .insurance-card-box {
+    max-width: 100%;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    padding: 16px;
+  }
+
+  .card-footer {
+    justify-content: center; /* خلى الأزرار في النص */
+    flex-wrap: wrap; /* خليهم يبقوا تحت بعض لو مش فاضي المكان */
+    gap: 12px;
+  }
+
+  .btn-brown,
+  .btn-outline-brown {
+    width: auto; /* خلي العرض تلقائي */
+    padding: 12px 20px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .search-box {
+    width: 100% !important;
+    max-width: none !important;
+    margin-right: 0 !important;
+    padding: 5px 10px;
+  }
+
+  .search-box input {
+    max-width: 100% !important;
+    margin-right: 0 !important;
+    text-align: right;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+    padding: 0 10px;
+  }
+
+  .main-title,
+  .sub-title {
+    font-size: 16px;
+    margin-right: 0 !important;
+    padding: 0 10px;
+  }
+
+  .insurance-card-box {
+    font-size: 12px;
+    padding: 14px;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .btn-brown,
+  .btn-outline-brown {
+    font-size: 14px;
+    padding: 12px 0;
+    white-space: nowrap;
+    width: 100%; /* خلى الأزرار تأخذ العرض الكامل */
+  }
+
+  .card-footer {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search-box {
+    width: 100% !important;
+    padding: 5px 10px;
+    margin-right: 0 !important;
+  }
+
+  .search-box input {
+    max-width: 100% !important;
+    margin-right: 0 !important;
+    text-align: right;
+    font-size: 14px;
+  }
+}

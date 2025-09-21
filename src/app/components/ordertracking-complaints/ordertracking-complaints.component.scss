@@ -1,0 +1,81 @@
+.section-title {
+    font-size: 40px;
+    font-weight: bold;
+    color: #47251B;
+    margin-bottom: 50px;
+}
+
+.main-title {
+    font-size: 24px;
+    font-weight: 400;
+    color: #47251B;
+    margin-right: 90px;
+    margin-top: 30px;
+}
+
+.text-brown {
+    color: #47251B;
+}
+
+.request-subtitle {
+    margin-top: 30px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #47251B;
+    margin-right: 7rem;
+}
+
+.timeline-container::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    right: 13%;
+    left: 13%;
+    height: 2px;
+    background-color: #47251B;
+    z-index: 0;
+}
+
+.timeline-container>div {
+    position: relative;
+    z-index: 1;
+}
+
+
+.compensation-status {
+    background-color: #52D2461A;
+    color: #0EAEA0;
+    border: 1px solid #52D2461A;
+    border-radius: 4px;
+    padding: 5px 15px;
+    font-weight: bold;
+    font-size: 12px;
+    margin-left: 60px;
+    margin-top: 15px;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row-reverse;
+    gap: 10px;
+}
+
+.status-icon {
+    background-color: #47251B !important;
+    color: #fff !important;
+}
+
+
+.section-header .row {
+    margin-top: 30px;
+    margin-right: 6rem;
+  
+}
+
+.claim-detail span.text-muted {
+    display: inline-block;
+    min-width: 120px;
+    font-weight: 500;
+}

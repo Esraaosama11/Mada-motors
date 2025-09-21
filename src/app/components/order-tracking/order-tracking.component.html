@@ -1,0 +1,72 @@
+<div class="container-fluid" *ngIf="!loading; else loadingTemplate">
+    <div class="row">
+        <div class="col-md-10 p-0">
+
+            <section class="insurance-types-section">
+
+                <div class="section-header text-end mb-4" *ngIf="claim; else noDataTemplate">
+                    <h2 class="main-title mb-2">
+                        <span class="text-muted">تعويضات</span> /
+                        <span class="text-brown fw-bold">مطالبة</span>
+                    </h2>
+                    <div class="d-flex justify-content-between align-items-center flex-row-reverse status-row">
+                        <div class="compensation-status">{{ getStatusLabel() }}</div>
+                        <p class="request-subtitle mb-0">حالة المطالبة</p>
+                    </div>
+                    <div class="bg-white p-4 shadow-sm rounded mb-4" *ngIf="claim.steps?.length">
+                        <div class="d-flex justify-content-between align-items-center flex-row-reverse position-relative timeline-container"
+                            style="direction: ltr; gap: 10px;">
+                            <div *ngFor="let step of claim.steps" class="text-center flex-fill">
+                                <div class="status-icon bg-dark text-white rounded-circle mx-auto mb-2 d-flex justify-content-center align-items-center"
+                                    style="width: 36px; height: 36px;">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div>{{ stepTitles[step.title] || 'غير معروف' }}</div>
+                                <div class="text-muted small">{{ formatDate(step.date) }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="section-header text-end mb-3">
+                        <div class="d-flex justify-content-between align-items-center flex-row-reverse mb-2">
+                            <div class="compensation-status">{{ getStatusLabel() }}</div>
+                            <p class="request-subtitle mb-0">تفاصيل المطالبة</p>
+                        </div>
+
+                        <div class="row claim-detail">
+                            <div class="col-md-6 mb-2 text-end">
+                                <span class="text-muted">رقم الطلب:</span>
+                                <span>{{ claim.id }}</span>
+                            </div>
+                            <div class="col-md-6 mb-2 text-end">
+                                <span class="text-muted">تاريخ الحادث:</span>
+                                <span>{{ formatDate(claim.accidentDate) }}</span>
+                            </div>
+                            <div class="col-12 mb-2 text-end">
+                                <span class="text-muted">الوصف:</span>
+                                <span>{{ claim.description }}</span>
+                            </div>
+                            <div class="col-12 mt-2 text-end">
+                                <span class="text-muted">مبلغ التعويض:</span>
+                                <span>0 ر.س</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+    </div>
+</div>
+
+<ng-template #loadingTemplate>
+    <div class="text-center p-5">
+        جاري تحميل البيانات...
+    </div>
+</ng-template>
+
+<ng-template #noDataTemplate>
+    <div class="text-center p-5 text-muted">
+        لا توجد بيانات لعرضها.
+    </div>
+</ng-template>

@@ -1,0 +1,27 @@
+
+    //Side Nav
+mat-sidenav-container{
+  min-height: 92.4vh;
+}
+.mat-drawer-inner-container{
+      overflow: initial!important
+}
+mat-sidenav{
+  width:180px;
+
+}
+
+app-sidebar {
+  min-height: 80vh!important;
+}
+
+
+.loaderContent{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+mat-sidenav-content {
+  min-height: 100vh !important;
+  box-shadow: inset 0px 2px 6px rgba(200, 200, 200, 0.4) !important;
+}

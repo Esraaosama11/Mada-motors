@@ -1,0 +1,234 @@
+
+.section-title {
+  font-size: 40px;
+  font-weight: bold;
+  color: #47251B;
+  margin-bottom: 50px;
+}
+
+.main-title {
+  font-size: 24px;
+  font-weight: 400;
+  color: #47251B;
+  margin-right: 90px;
+  margin-top: 30px;
+}
+
+.text-brown {
+  color: #47251B;
+}
+
+.request-subtitle {
+  margin-top: 30px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #47251B;
+  margin-right: 7rem;
+}
+
+ 
+.btn-brown,
+.btn-outline-brown {
+  border-radius: 18px;
+  padding: 6px 20px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-size: 15px;
+}
+
+.btn-brown {
+  background-color: #471e22;
+  border: 1px solid #471e22;
+  color: #ffffff;
+}
+
+.btn-brown:hover {
+  background-color: #5a2a2e;
+  border-color: #5a2a2e;
+}
+
+.btn-outline-brown {
+  background-color: transparent;
+  border: 1px solid #471e22;
+  color: #471e22;
+}
+
+.btn-outline-brown:hover {
+  background-color: #471e22;
+  color: #ffffff;
+}
+
+    
+.offer-card {
+  border-radius: 20px;
+  border: 1px solid #47251B;
+  background-color: #ffffff;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+  direction: rtl;
+  transition: 0.3s ease;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  height: 100%;
+}
+
+.offer-card:hover {
+  transform: translateY(-5px);
+}
+
+.offer-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #47251B;
+}
+
+.offer-price {
+  font-size: 16px;
+  font-weight: bold;
+  color: #47251B;
+  background-color: #f4eeec;
+  padding: 4px 12px;
+  border-radius: 16px;
+}
+
+.offer-card i.fa-check-circle {
+  margin-left: 10px;
+  color: #471e22;
+  font-size: 14px;
+}
+ 
+@media (max-width: 992px) {
+  .section-title {
+    font-size: 28px;
+  }
+
+  .main-title {
+    font-size: 20px;
+    margin-right: 40px;
+  }
+
+  .car-info .section-title {
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .search-box {
+    width: 200px;
+    margin-right: 15px;
+  }
+}
+ 
+@media (max-width: 768px) {
+  .search-box {
+    width: 100%;
+    margin: 10px 0;
+    padding: 5px 10px;
+    box-sizing: border-box;
+  }
+
+  .nav-link {
+    font-size: 14px;
+  }
+
+  .nav-link i {
+    font-size: 1rem;
+  }
+
+  .section-title {
+    font-size: 22px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .main-title,
+  .request-subtitle {
+    font-size: 18px;
+    text-align: center;
+    margin-right: 0;
+  }
+
+  .car-info {
+    max-width: 100%;
+    padding: 0 10px;
+  }
+
+  .car-info form {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .buttons-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .btn-request,
+  .btn-cancel {
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+  }
+
+  .offer-card {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .offer-title,
+  .offer-price {
+    text-align: center;
+  }
+
+  .offer-card ul {
+    text-align: center;
+    padding: 0;
+  }
+
+  .offer-card .d-flex.justify-content-between {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .offer-card .btn {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+ 
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 18px;
+  }
+
+  .btn-request,
+  .btn-cancel {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .offer-card {
+    padding: 1rem;
+  }
+
+  .offer-title,
+  .offer-price {
+    font-size: 15px;
+  }
+
+  .offer-card .btn {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .search-box {
+    padding: 5px 8px;
+  }
+
+  .nav-link {
+    font-size: 12px;
+  }
+}
